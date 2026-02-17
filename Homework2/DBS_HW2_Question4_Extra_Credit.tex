@@ -1,0 +1,119 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{geometry} [margin = lin]
+\usepackage{parskip}
+\newcommand{\forceindent}{{\setlength{\parindent}{2em}\indent}}
+\usepackage{ulem}
+\usepackage{amsmath}
+
+\title{DBS HW 2 Extra Credit}
+\author{Priscilla Wong}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Practice problem for Homework 2 Question 4}
+
+Convert the following set of functional dependencies
+to minimal basis. Show all steps:
+
+\[ {\cal F}_1 = \{AB \rightarrow BCD, C \rightarrow E, AB \rightarrow E, BF \rightarrow CG, ACH \rightarrow E, BC \rightarrow C, DFG \rightarrow H, AG \rightarrow B\} \]
+
+\section{Answer}
+
+\textbf{Step 1: Convert F to a basis by using the splitting rule.}
+
+AB $\rightarrow$ B \\
+AB $\rightarrow$ C \\
+AB $\rightarrow$ D \\
+C $\rightarrow$ E \\
+AB $\rightarrow$ E \\
+BF $\rightarrow$ C \\
+BF $\rightarrow$ G \\
+ACH $\rightarrow$ E \\
+BC $\rightarrow$ C \\
+DFG $\rightarrow$ H \\
+AG $\rightarrow$ B \\
+
+\textbf{Step 2: Remove all trivial functional dependencies.}
+
+\sout{AB $\rightarrow$ B} \\
+AB $\rightarrow$ C \\
+AB $\rightarrow$ D \\
+C $\rightarrow$ E \\
+AB $\rightarrow$ E \\
+BF $\rightarrow$ C \\
+BF $\rightarrow$ G \\
+ACH $\rightarrow$ E \\
+\sout{BC $\rightarrow$ C} \\
+DFG $\rightarrow$ H \\
+AG $\rightarrow$ B \\
+
+\textbf{Step 3: Remove redundant FDs.}
+
+AB $\rightarrow$ C \\
+\forceindent AB+ = \{ABDE\}\\
+\forceindent Cannot remove AB $\rightarrow$ C \\
+AB $\rightarrow$ D \\
+\forceindent AB+ = \{ABCE\}\\
+\forceindent Cannot remove AB $\rightarrow$ D \\
+C $\rightarrow$ E \\
+\forceindent C+ = \{C\} \\
+\forceindent Cannot remove C $\rightarrow$ E \\
+\sout{AB $\rightarrow$ E} \\
+\forceindent AB+ = \{ABCDE\} \\
+\forceindent Remove because AB $\rightarrow$ C and C $\rightarrow$ E. \\
+BF $\rightarrow$ C \\
+\forceindent BF+ = \{BFG\} \\
+\forceindent Cannot remove BF $\rightarrow$ C \\
+BF $\rightarrow$ G \\
+\forceindent BF+ = \{BFCE\} \\
+\forceindent Cannot remove BF $\rightarrow$ G \\
+\sout{ACH $\rightarrow$ E} \\
+\forceindent ACH+ = \{ACHE\} \\
+\forceindent Remove because C $\rightarrow$ E \\
+DFG $\rightarrow$ H \\
+\forceindent DFG+ = {DFG} \\
+\forceindent Cannot remove DFG $\rightarrow$ H \\
+AG $\rightarrow$ B \\
+\forceindent AG+ = {AG} \\
+\forceindent Cannot remove AG $\rightarrow$ B \\
+
+\textbf{Step 4: Remove extraneous attributes.}
+
+AB $\rightarrow$ C \\
+\forceindent A+ = \{A\} \\
+\forceindent B+ = \{B\} \\
+\forceindent Cannot remove AB $\rightarrow$ C \\
+AB $\rightarrow$ D \\
+\forceindent A+ = \{A\} \\
+\forceindent B+ = \{B\} \\
+\forceindent Cannot remove AB $\rightarrow$ D \\
+C $\rightarrow$ E \\
+\forceindent Cannot remove C $\rightarrow$ E \\
+BF $\rightarrow$ C \\
+\forceindent B+ = \{B\} \\
+\forceindent F+ = \{F\} \\
+\forceindent Cannot remove BF $\rightarrow$ C \\
+BF $\rightarrow$ G \\
+\forceindent B+ = \{B\} \\
+\forceindent F+ = \{F\} \\
+\forceindent Cannot remove BF $\rightarrow$ G \\
+DFG $\rightarrow$ H \\
+\forceindent DF+ = \{DF\} \\
+\forceindent DG+ = \{DG\} \\
+\forceindent FG+ = \{FG\} \\
+\forceindent Cannot remove DFG $\rightarrow$ H \\
+AG $\rightarrow$ B \\
+\forceindent A+ = \{A\} \\
+\forceindent G+ = \{G\} \\
+\forceindent Cannot remove AG $\rightarrow$ B \\
+
+Minimal Basis: \\
+\begin{center}
+\fbox{ $F_{min}$ = \{AB $\rightarrow$ C, AB $\rightarrow$ D, C $\rightarrow$ E, BF $\rightarrow$ C, BF $\rightarrow$ G, DFG $\rightarrow$ H, AG $\rightarrow$ B\} }
+\end{center}
+
+\end{document}
